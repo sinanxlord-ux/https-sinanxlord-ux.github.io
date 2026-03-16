@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sinanxlord Fitness Hub</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#111;
+color:white;
+margin:0;
+text-align:center;
+}
+
+.navbar{
+background:black;
+padding:15px;
+}
+
+.navbar button{
+padding:10px;
+margin:5px;
+border:none;
+background:#ff9800;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.page{
+display:none;
+padding:20px;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:#1e1e1e;
+padding:20px;
+margin:20px;
+border-radius:10px;
+}
+
+.blog{
+background:white;
+color:black;
+}
+
+input,textarea,select{
+width:80%;
+padding:10px;
+margin:5px;
+border-radius:6px;
+border:none;
+}
+
+.btn{
+padding:10px 15px;
+background:#ff9800;
+border:none;
+color:white;
+border-radius:6px;
+}
+
+.commentBox{
+background:#333;
+padding:10px;
+margin:10px;
+border-radius:6px;
+}
+
+#musicBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:50px;
+height:50px;
+border-radius:50%;
+background:#ff9800;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<button onclick="openPage('home')">Ana Sayfa</button>
+<button onclick="openPage('fitness')">Fitness</button>
+<button onclick="openPage('bmi')">BMI</button>
+<button onclick="openPage('games')">Oyun</button>
+<button onclick="openPage('films')">Film</button>
+<button onclick="openPage('boykot')">Boykot</button>
+<button onclick="openPage('adminLogin')">Admin</button>
+
+</div>
+
+<!-- ANA SAYFA -->
+
+<div id="home" class="page active">
+
+<div class="card">
+
+<h2>Motivasyon</h2>
+<p id="motivationText"></p>
+
+</div>
+
+<div class="card blog">
+
+<h2>Ünlü Sporcular Blog</h2>
+<p id="blogText"></p>
+
+</div>
+
+<div class="card">
+
+<h3>Yorum Yap</h3>
+
+<input id="isim" placeholder="Ad">
+<textarea id="yorum"></textarea>
+
+<button class="btn" onclick="yorumEkle()">Gönder</button>
+
+<div id="yorumList"></div>
+
+</div>
+
+</div>
+
+<!-- FITNESS -->
+
+<div id="fitness" class="page">
+
+<div class="card">
+
+<h2>7 Günlük Fitness Programı</h2>
+
+1.Gün Göğüs + Triceps<br>
+Bench Press 4x8<br>
+Incline Press 4x10<br>
+Cable Fly 3x12<br>
+
+2.Gün Sırt + Biceps<br>
+Pull Up 4x8<br>
+Lat Pulldown 4x10<br>
+Barbell Curl 4x10<br>
+
+3.Gün Bacak<br>
+Squat 4x8<br>
+Leg Press 4x12<br>
+
+4.Gün Dinlenme<br>
+
+5.Gün Omuz<br>
+Shoulder Press 4x8<br>
+Lateral Raise 4x12<br>
+
+6.Gün Kardiyo<br>
+Koşu 20 dk<br>
+
+7.Gün Aktif Dinlenme<br>
+
+</div>
+
+</div>
+
+<!-- BMI -->
+
+<div id="bmi" class="page">
+
+<div class="card">
+
+<h2>BMI Hesapla</h2>
+
+<input id="kilo" placeholder="Kilo">
+<input id="boy" placeholder="Boy cm">
+
+<button onclick="bmi()" class="btn">Hesapla</button>
+
+<p id="bmiSonuc"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Kalori Hesaplama</h2>
+
+<input id="yas" placeholder="Yaş">
+<input id="kiloKalori" placeholder="Kilo">
+<input id="boyKalori" placeholder="Boy">
+
+<select id="aktivite">
+<option value="1.2">Hareketsiz</option>
+<option value="1.375">Az aktif</option>
+<option value="1.55">Orta aktif</option>
+<option value="1.725">Çok aktif</option>
+</select>
+
+<button onclick="kaloriHesapla()" class="btn">Hesapla</button>
+
+<p id="kaloriSonuc"></p>
+
+</div>
+
+</div>
+
+<!-- OYUN -->
+
+<div id="games" class="page">
+
+<div class="card">
+
+<h2>Oyunlar</h2>
+
+FC Mobile<br>
+ID:982309458837102594<br><br>
+
+PUBG Mobile<br>
+ID:51392805274
+
+</div>
+
+</div>
+
+<!-- FILM -->
+
+<div id="films" class="page">
+
+<div class="card">
+
+<h2>Aksiyon Filmleri</h2>
+
+Bloodsport<br>
+Kickboxer<br>
+Undisputed 3<br>
+Avengement<br>
+Rocky<br>
+Rambo<br>
+The Expendables<br>
+Universal Soldier<br>
+Creed<br>
+John Wick
+
+</div>
+
+</div>
+
+<!-- BOYKOT -->
+
+<div id="boykot" class="page">
+
+<div class="card">
+
+<h2>Boykot Kontrol</h2>
+
+<input id="urunAra">
+<button onclick="boykotAra()" class="btn">Kontrol</button>
+
+<p id="boykotSonuc"></p>
+
+</div>
+
+</div>
+
+<!-- ADMIN -->
+
+<div id="adminLogin" class="page">
+
+<div class="card">
+
+<h2>Admin Giriş</h2>
+
+<input id="adminUser">
+<input id="adminPass" type="password">
+
+<button onclick="adminLogin()" class="btn">Giriş</button>
+
+<p id="adminStatus"></p>
+
+</div>
+
+</div>
+
+<audio id="bgMusic" loop>
+<source src="muzik.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, doc, deleteDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyCFp4oHYalBK0vOhqfIV3G4djh3hTsfDjs",
+authDomain:"sinanxlord-site.firebaseapp.com",
+projectId:"sinanxlord-site"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+let admin=false;
+
+/* SAYFA */
+
+window.openPage=function(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+}
+
+/* BMI */
+
+window.bmi=function(){
+
+let kilo=document.getElementById("kilo").value;
+let boy=document.getElementById("boy").value/100;
+
+let sonuc=kilo/(boy*boy);
+
+document.getElementById("bmiSonuc").innerText="BMI: "+sonuc.toFixed(2);
+
+}
+
+/* KALORI */
+
+window.kaloriHesapla=function(){
+
+let yas=document.getElementById("yas").value;
+let kilo=document.getElementById("kiloKalori").value;
+let boy=document.getElementById("boyKalori").value;
+let aktivite=document.getElementById("aktivite").value;
+
+let bmr=10*kilo+6.25*boy-5*yas+5;
+let kalori=Math.round(bmr*aktivite);
+
+document.getElementById("kaloriSonuc").innerText="Kalori: "+kalori;
+
+}
+
+/* YORUM */
+
+window.yorumEkle=async function(){
+
+let isim=document.getElementById("isim").value;
+let yorum=document.getElementById("yorum").value;
+
+if(isim==""||yorum=="") return;
+
+await addDoc(collection(db,"yorumlar"),{
+isim:isim,
+yorum:yorum,
+like:0
+});
+
+}
+
+onSnapshot(collection(db,"yorumlar"),(snapshot)=>{
+
+let list=document.getElementById("yorumList");
+list.innerHTML="";
+
+snapshot.forEach((docu)=>{
+
+let data=docu.data();
+
+list.innerHTML+=`
+<div class="commentBox">
+<b>${data.isim}</b><br>
+${data.yorum}<br>
+<button onclick="likeYorum('${docu.id}')">👍 ${data.like}</button>
+</div>
+`;
+
+});
+
+});
+
+/* BLOG */
+
+let bloglar=[
+"Cristiano Ronaldo: Disiplin başarı getirir",
+"Michael Jordan: Pes etmeyen kazanır",
+"Kobe Bryant: Her gün geliş",
+"Muhammad Ali: Kendine inan",
+"Arnold Schwarzenegger: Güç mücadeleden gelir",
+"Usain Bolt: Sınırlarını zorla",
+"Serena Williams: Büyük hayaller kur"
+];
+
+let bIndex=0;
+
+function blogSlider(){
+document.getElementById("blogText").innerText=bloglar[bIndex];
+bIndex=(bIndex+1)%bloglar.length;
+}
+
+setInterval(blogSlider,15000);
+blogSlider();
+
+/* MOTIVASYON */
+
+let motivasyonlar=[
+"Başarı disiplin ister",
+"Pes etmek yok",
+"Her gün daha iyi ol",
+"Azim kazandırır",
+"Çalışmadan başarı olmaz",
+"Hayallerini takip et",
+"Gücünü göster"
+];
+
+let mIndex=0;
+
+function motivasyonSlider(){
+document.getElementById("motivationText").innerText=motivasyonlar[mIndex];
+mIndex=(mIndex+1)%motivasyonlar.length;
+}
+
+setInterval(motivasyonSlider,15000);
+motivasyonSlider();
+
+/* BOYKOT */
+
+let boykotMarkalar=["coca cola","pepsi","nestle","starbucks"];
+
+window.boykotAra=function(){
+
+let urun=document.getElementById("urunAra").value.toLowerCase();
+
+if(boykotMarkalar.includes(urun)){
+document.getElementById("boykotSonuc").innerText="Boykot listesinde";
+}else{
+document.getElementById("boykotSonuc").innerText="Listede yok";
+}
+
+}
+
+/* MUZIK */
+
+const music=document.getElementById("bgMusic");
+let playing=false;
+
+window.toggleMusic=function(){
+
+if(!playing){
+music.play();
+playing=true;
+}else{
+music.pause();
+playing=false;
+}
+
+}
+
+/* ANIMASYON */
+
+window.onload=function(){
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+document.body.style.transition="1s";
+document.body.style.opacity="1";
+
+},200);
+
+}
+
+</script>
+
+</body>
+  </html>
